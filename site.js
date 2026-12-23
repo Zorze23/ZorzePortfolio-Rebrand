@@ -41,10 +41,10 @@
     'Unit testing': [['engine', 'the voxel engine, on Linux and Windows']],
     'SAS': [['analyst', 'safety data analysis']]
   };
-  const ALSO = 'I also work with Java, JavaScript, Angular, Node.js, Express, ASP.NET Core, FastAPI, Android, Firebase, Pandas, NumPy, DAX, SQL Server, MySQL, MongoDB, Docker, Azure and Azure DevOps.';
-  const out = $('#skillOut'), box = $('#skills'); out.textContent = ALSO;
-  for (const k in USED) {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', 'false');
+  const ALSO = $('#skillOut').textContent;
+  const out = $('#skillOut'), box = $('#skills');
+  for (const b of $$('#skills button')) {
+    const k = b.textContent;
     b.onclick = () => {
       const on = b.getAttribute('aria-pressed') !== 'true';
       $$('#skills button').forEach(x => x.setAttribute('aria-pressed', 'false')); box.classList.toggle('on', on);
@@ -53,7 +53,6 @@
       USED[k].forEach(([id, t], i) => { if (i) out.append(' and '); const a = document.createElement('a'); a.href = '#' + id; a.textContent = t; out.append(a); });
       out.append('.');
     };
-    box.append(b);
   }
 
   /* ---------- Flip N Match: a three-pair memory round ---------- */
