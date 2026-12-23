@@ -437,13 +437,13 @@
   function frame(now) {
     if (dead) return; requestAnimationFrame(frame); if (document.hidden) { last = now; return; }
     const raw = (now-last)/1000; last = now; const dt = clamp(raw, .001, .05);
-    if (first) { first = false; step(.016); const v = cam; intro = calm ? 9 : 0; for (let i = 0; i < 60; i++) step(.05); time = 0; intro = calm ? 9 : 0; greeted = false; step(.016); return; }
+    if (first) { first = false; step(.016); const v = cam; intro = calm ? 9 : 0; for (let i = 0; i < 60; i++) step(.05); time = 0; intro = calm ? 9 : .3; greeted = false; step(.016); return; }
     if (resized) { resized = false; size(); }
     step(dt);
     if (dirty.size) { let n = 0; for (const c of dirty) { buildChunk(c); dirty.delete(c); if (++n > 5) break; } staticDirty = true; }
     for (const c of chunks) { const u = smooth((intro - c.d*.011)/.9), y = (1-u)*-46; if (c.m[13] !== y) { c.m[13] = y; staticDirty = true; } }
     models = []; person(dt); scenery(dt, mode === 'tour' ? s : -9); particles(dt);
-    if (intro < 2) for (const m of models) { const u = smooth((intro-.75)/.9); m.m[13] -= (1-u)*60; }
+    if (intro < 2) { const drop = (1-smooth((intro-.75)/.9))*60; for (const m of models) m.m[13] -= drop; for (const L of Object.values(R.lists)) for (let i = 0; i < L.n; i++) L.d[i*16+7] -= drop; } // everything rises with the island
     const cp = Math.cos(cam.pitch), eye = [cam.tx + Math.cos(cam.yaw)*cp*cam.dist, cam.ty + Math.sin(cam.pitch)*cam.dist, cam.tz + Math.sin(cam.yaw)*cp*cam.dist];
     { const g = World.ground(clamp(Math.floor(eye[0]), 0, W-1), clamp(Math.floor(eye[2]), 0, W-1)); if (mode === 'explore' && eye[1] < g+2) eye[1] = g+2; }
     R.render({ W, chunks, models, staticDirty, focus: [cam.tx, 10, cam.tz], dynR: 42, eye, view: M4.look(eye, [cam.tx, cam.ty, cam.tz], [0, 1, 0]), proj: M4.persp(rad(30), innerWidth/innerHeight, 2, 900, cam.sx, cam.sy), night, snow, fogR: cam.dist + 55, fog: hex3([.72, .88, .95], [.085, .11, .26], night), top: hex3([.38, .66, .88], [.03, .045, .14], night), t: calm ? 0 : time });
