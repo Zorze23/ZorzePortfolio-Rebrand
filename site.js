@@ -57,18 +57,14 @@
   }
 
   /* ---------- Flip N Match: a three-pair memory round ---------- */
-  const ART = {
-    circle: '<circle cx="50" cy="50" r="38" fill="#c43650"/>',
-    triangle: '<path d="M50 10 92 86H8z" fill="#1f7a4d"/>',
-    square: '<path d="M50 6 94 50 50 94 6 50z" fill="#2242d0"/>'
-  };
+  const ART = { cat: 'card-1', dog: 'card-2', flower: 'card-3' };
   const table = $('#cards'), msg = $('#gameMsg'), again = $('#deal'); let open = [], pairs = 0, turns = 0, busy = false;
   function deal(focus) {
     const deck = Object.keys(ART).flatMap(k => [k, k]); for (let i = deck.length-1; i > 0; i--) { const r = Math.floor(Math.random()*(i+1)); [deck[i], deck[r]] = [deck[r], deck[i]]; }
     table.textContent = ''; open = []; pairs = turns = 0; busy = false; again.hidden = true; msg.textContent = 'Pick a card to start.';
     deck.forEach((k, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-label', 'Card ' + (i+1) + ', face down');
-      b.innerHTML = '<span><i class="back"></i><i class="face"><svg viewBox="0 0 100 100" aria-hidden="true">' + ART[k] + '</svg></i></span>'; b.onclick = () => flip(b, i); table.append(b);
+      b.innerHTML = '<span><img class="back" src="images/card-back.webp" alt=""><img class="face" src="images/' + ART[k] + '.webp" alt=""></span>'; b.onclick = () => flip(b, i); table.append(b);
     });
     if (focus) table.firstChild.focus();
   }

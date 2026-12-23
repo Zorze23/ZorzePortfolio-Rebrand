@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://zorze23.github.io/ZorzePortfolio-Rebrand/images/preview.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314171c' d='M0 0h32v32H0z'/%3E%3Cpath d='M5 21c5 0 6-3 10-5s7 1 12-7' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/SchibstedGrotesk.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -103,12 +103,13 @@
       <div class="wrap">
         <div class="say">
           <h2>Flip N Match</h2>
-          <p class="fact">Find all three pairs.</p>
-          <p>A memory card game with easy, medium and hard levels. Try a small round here, or play the full version.</p>
+          <p class="fact">Match every pair before time runs out.</p>
+          <p>A memory card game built in React, with three difficulty levels, a countdown and a flip counter. Try a quick round with three pairs here, or play the full version.</p>
           <a class="btn" href="https://flipnmatch.onrender.com/" target="_blank" rel="noopener">Play the full game</a>
         </div>
-        <div>
-          <div class="cards" id="cards" role="group" aria-label="Memory game"></div>
+        <div class="game">
+          <img class="shot" src="images/flip-n-match.webp" width="1476" height="1200" alt="Flip N Match mid-round on the easy level, with a pair of dogs and a pair of cats turned over" loading="lazy">
+          <div class="cards" id="cards" role="group" aria-label="Quick round: find three pairs"></div>
           <p class="status"><span id="gameMsg" role="status">Pick a card to start.</span> <button type="button" id="deal" hidden>Play again</button></p>
         </div>
       </div>
@@ -200,6 +201,6 @@
   </main>
 
   <footer class="wrap"><span>© 2026 Jorge Guetchom</span><a href="#top">Back to top</a></footer>
-  <script src="site.js?v=5"></script>
+  <script src="site.js?v=7"></script>
 </body>
 </html>

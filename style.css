@@ -90,18 +90,16 @@ section[id].sec { padding-top: clamp(88px, 13vh, 140px); }
 .me p { margin-top: 18px; }
 
 /* memory game */
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 620px; margin-left: auto; }
-.cards button { aspect-ratio: 4/5; perspective: 900px; }
+.game { max-width: min(640px, 72vh); width: 100%; margin-left: auto; }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.cards button { aspect-ratio: 1; perspective: 700px; }
 .cards button > span { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
 .cards button.up > span { transform: rotateY(180deg); }
-.cards i { position: absolute; inset: 0; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; box-shadow: 0 8px 22px rgb(90 60 0 / .16); }
-.cards .back { background: #14213d; }
-.cards .back::after { content: ""; width: 26%; aspect-ratio: 1; border: 3px solid #f7d774; border-radius: 50%; }
-.cards button:hover .back { background: #1f3058; }
-.cards .face { background: #fff; transform: rotateY(180deg); }
-.cards svg { width: 52%; }
-.cards button.done .face { box-shadow: inset 0 0 0 4px #14213d; }
-.status { max-width: 620px; margin: 18px 0 0 auto; display: flex; gap: 20px; font-weight: 500; }
+.cards button:not(.up):hover > span { transform: translateY(-4px); }
+.cards img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cards .face { transform: rotateY(180deg); }
+.cards button.done .face { box-shadow: 0 0 0 3px var(--fg); }
+.status { margin-top: 14px; display: flex; gap: 20px; font-weight: 500; }
 .status button { text-decoration: underline; text-underline-offset: .28em; }
 .sec > h2 { font-size: 1.75rem; font-weight: 600; }
 .jobs article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr); column-gap: var(--gap); padding: 32px 0 40px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
@@ -178,8 +176,7 @@ footer { display: flex; justify-content: space-between; padding: 28px 0 40px; bo
       #contact { padding-inline: 20px; }
   .me img { max-width: 260px; }
   .me .wrap { padding: 72px 0; }
-  .cards { gap: 10px; margin: 0; }
-  .status { margin-left: 0; }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .talk { row-gap: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :root, .cards button > span { transition: none; } }
