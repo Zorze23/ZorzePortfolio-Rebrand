@@ -21,6 +21,18 @@
   };
   addEventListener('scroll', mark, { passive: true }); mark();
 
+  /* ---------- experience: choose a job ---------- */
+  const jobs = $$('.jobs article'), narrow = matchMedia('(max-width: 760px)');
+  const pick = job => jobs.forEach(a => { a.classList.toggle('on', a === job); a.querySelector('button').setAttribute('aria-expanded', String(a === job)); });
+  jobs.forEach(a => { const b = a.querySelector('button'); b.onclick = () => {
+    const top = b.getBoundingClientRect().top; pick(narrow.matches && a.classList.contains('on') ? null : a);
+    scrollBy({ top: b.getBoundingClientRect().top - top, behavior: 'instant' }); /* keep the tapped job where it was */
+  }; });
+  const jobAt = hash => jobs.find(a => '#' + a.querySelector('h3').id === hash);
+  const showJob = job => { pick(job); (narrow.matches ? job.querySelector('h3') : $('#experience')).scrollIntoView(); };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), job = a && jobAt(a.getAttribute('href')); if (job) { e.preventDefault(); showJob(job); job.querySelector('button').focus({ preventScroll: true }); } });
+  if (jobAt(location.hash)) showJob(jobAt(location.hash));
+
   /* ---------- skills: every entry comes from the résumé ---------- */
   const USED = {
     'Python': [['dnd', 'the Monte Carlo contract forecast'], ['nutrivue', 'NutriVue’s backend']],

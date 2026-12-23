@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://zorze23.github.io/ZorzePortfolio-Rebrand/images/preview.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314171c' d='M0 0h32v32H0z'/%3E%3Cpath d='M5 21c5 0 6-3 10-5s7 1 12-7' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/SchibstedGrotesk.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jorge Guetchom Talom", "alternateName": "Jorge Guetchom", "url": "https://zorze23.github.io/ZorzePortfolio-Rebrand/", "email": "mailto:jorge.guetchom@gmail.com", "jobTitle": "Application developer and automation specialist", "worksFor": {"@type": "Organization", "name": "Department of National Defence"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Ottawa"}, "knowsLanguage": ["en", "fr"], "knowsAbout": ["Python", "TypeScript", "React", "C++", "C#", "C", "SQL", "Power BI", "Power Apps", "Copilot Studio", "Gemini API", "PostgreSQL", "OpenGL", "WebAssembly", "REST APIs", "Unit testing", "SAS"], "sameAs": ["https://www.linkedin.com/in/jorge-guetchom-164602298", "https://github.com/Zorze23"]}</script>
 </head>
 <body>
@@ -139,38 +139,37 @@
     <section data-bg="#ffffff" data-fg="#14253a" id="experience" class="wrap sec">
       <h2>Experience</h2>
       <div class="jobs">
-        <article id="dnd">
-          <p class="when">May 2026 to present</p>
-          <div>
-            <h3>Department of National Defence</h3>
-            <p class="role">Application developer and automation specialist, co‑op and part‑time</p>
+        <article class="on">
+          <h3 id="dnd"><button type="button" aria-expanded="true" aria-controls="dnd-more"><span class="org">Department of National Defence</span> <span class="role">Application developer and automation specialist, co‑op and part‑time</span> <span class="when">May 2026 to present</span></button></h3>
+          <div class="panel" id="dnd-more">
+            <p class="result"><strong>60%</strong> <span>less document drafting work</span></p>
             <ul>
-              <li>Built two Copilot Studio AI agents that turn Records of Decision into Word documents, cutting drafting work by 60%.</li>
+              <li>Built two Copilot Studio AI agents that turn Records of Decision into Word documents.</li>
               <li>Built a Python Monte Carlo simulation that forecasts a major contract’s spending to 2034 at 90% confidence.</li>
               <li>Redesigned complex databases and built reporting dashboards for Navy fleet availability and finance tracking, plus a tool that draws org charts automatically.</li>
               <li>Wrote software requirements and statements of work to support project approvals.</li>
             </ul>
           </div>
         </article>
-        <article id="tsb">
-          <p class="when">September to December 2025</p>
-          <div>
-            <h3>Transportation Safety Board of Canada</h3>
-            <p class="role">Full stack web developer</p>
+        <article>
+          <h3 id="tsb"><button type="button" aria-expanded="false" aria-controls="tsb-more"><span class="org">Transportation Safety Board of Canada</span> <span class="role">Full stack web developer</span> <span class="when">September to December 2025</span></button></h3>
+          <div class="panel" id="tsb-more">
+            <p class="result"><strong>4</strong> <span>query apps built from scratch</span></p>
             <ul>
-              <li>Rebuilt the Federal Pipeline Database website in React and TypeScript with REST API integrations, and updated the Federal Marine site (AngularJS, C#).</li>
-              <li>Built four Power BI query apps for Air, Marine, Rail and Pipeline from scratch, then ran acceptance testing and led user training.</li>
+              <li>Built the Power BI query apps for Air, Marine, Rail and Pipeline, then ran acceptance testing and led user training.</li>
+              <li>Rebuilt the Federal Pipeline Database website in React and TypeScript with REST API integrations.</li>
+              <li>Updated the Federal Marine site (AngularJS, C#).</li>
             </ul>
           </div>
         </article>
-        <article id="analyst">
-          <p class="when">May to August 2024, January to April 2025</p>
-          <div>
-            <h3>Transportation Safety Board of Canada</h3>
-            <p class="role">Data analyst, two terms</p>
+        <article>
+          <h3 id="analyst"><button type="button" aria-expanded="false" aria-controls="analyst-more"><span class="org">Transportation Safety Board of Canada</span> <span class="role">Data analyst, two terms</span> <span class="when">May to August 2024, January to April 2025</span></button></h3>
+          <div class="panel" id="analyst-more">
+            <p class="result"><strong>120+</strong> <span>staff use the dashboards I helped build</span></p>
             <ul>
-              <li>Built three Power BI dashboards on the federal safety databases in a team of three, used by more than 120 staff.</li>
-              <li>Built Power Apps feedback forms that informed senior management decisions, and analyzed safety data with SQL, SAS and Excel.</li>
+              <li>Built three Power BI dashboards on the federal safety databases in a team of three.</li>
+              <li>Built Power Apps feedback forms that informed senior management decisions.</li>
+              <li>Analyzed safety data with SQL, SAS and Excel.</li>
             </ul>
           </div>
         </article>
@@ -229,6 +228,6 @@
   </main>
 
   <footer class="wrap"><span>© 2026 Jorge Guetchom</span><a href="#top">Back to top</a></footer>
-  <script src="site.js?v=13"></script>
+  <script src="site.js?v=14"></script>
 </body>
 </html>

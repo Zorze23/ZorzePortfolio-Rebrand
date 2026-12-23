@@ -115,12 +115,24 @@ section[id].about { padding-top: 0; }
 .status { margin-top: 14px; display: flex; gap: 20px; font-weight: 500; }
 .status button { text-decoration: underline; text-underline-offset: .28em; }
 .sec > h2 { font-size: 1.75rem; font-weight: 600; }
-.jobs article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr); column-gap: var(--gap); padding: 32px 0 40px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
-.jobs article:first-child { padding-top: 0; border-top: 0; }
-.when { line-height: 1.5; padding-top: 3px; max-width: 13em; }
-.role { color: var(--soft); margin-top: 4px; }
-.jobs ul { padding: 0 0 0 1.05em; margin-top: 16px; display: grid; gap: .55em; }
-.jobs li::marker { color: var(--soft); }
+/* experience: a list of jobs with the chosen one open beside it */
+#experience { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+.jobs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto auto 1fr; column-gap: calc(var(--gap)*1.6); }
+.jobs article { display: contents; }
+.jobs h3 { grid-column: 1; align-self: start; letter-spacing: -.01em; font-size: 1rem; }
+.jobs h3 button { display: grid; gap: 4px; width: 100%; padding: 20px 12px 20px 24px; text-align: left; border-left: 3px solid var(--line); transition: border-color .18s, background-color .18s; }
+.jobs h3 button:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.jobs .on h3 button { border-color: var(--accent); }
+.org { font-size: 1.1875rem; font-weight: 500; color: var(--soft); }
+.on .org, button:hover > .org { color: var(--ink); }
+.jobs .on .org { font-weight: 600; }
+.role, .when { font-size: 1rem; font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--soft); }
+.panel { grid-column: 2; grid-row: 1 / 4; padding: clamp(26px, 3.4vw, 48px); border-radius: 6px; background: #e3ebf3; }
+.jobs article:not(.on) .panel { visibility: hidden; }
+.result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.3; letter-spacing: -.015em; }
+.result strong { font-size: clamp(4.25rem, 8.4vw, 7rem); font-weight: 600; line-height: .95; letter-spacing: -.05em; color: var(--accent); }
+.jobs ul { padding: 0 0 0 1.05em; margin-top: 26px; display: grid; gap: .6em; max-width: 62ch; }
+.jobs li::marker { color: var(--accent); }
 
 .rows { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
 .rows li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr); column-gap: var(--gap); padding: 18px 0; border-top: 1px solid var(--line); }
@@ -177,9 +189,15 @@ footer { display: flex; justify-content: space-between; padding: 28px 0 40px; bo
   .wide, .scene { padding-bottom: 0; }
   .boards { grid-template-columns: repeat(3, 64%); gap: 14px; height: 340px; margin-right: -20px; }
   .land { height: 78vw; margin-top: -40px; }
-  .jobs article, .talk { grid-template-columns: minmax(0, 1fr); }
-  .jobs article { row-gap: 6px; }
-  .when { max-width: none; }
+  .talk { grid-template-columns: minmax(0, 1fr); }
+  .jobs { display: block; }
+  .jobs article { display: block; border-top: 1px solid var(--line); }
+  .jobs h3 button { position: relative; padding: 18px 40px 18px 0; border: 0; }
+  .jobs h3 button:hover { background: none; }
+  .jobs h3 button::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 1.625rem; font-weight: 400; color: var(--accent); }
+  .jobs .on h3 button::after { content: "\2212"; }
+  .jobs article:not(.on) .panel { display: none; }
+  .panel { margin-bottom: 22px; }
   .rows li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
   .rows a { justify-self: start; margin-top: 6px; }
       #contact { padding-inline: 20px; }
@@ -187,4 +205,4 @@ footer { display: flex; justify-content: space-between; padding: 28px 0 40px; bo
     .talk { row-gap: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :root, .cards button > span { transition: none; } }
-@media print { header, form { display: none; } .proj { min-height: 0; padding: 24px 0; } }
+@media print { .jobs, .jobs article { display: block; } .jobs article .panel { display: block !important; visibility: visible !important; } header, form { display: none; } .proj { min-height: 0; padding: 24px 0; } }
