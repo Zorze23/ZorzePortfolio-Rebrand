@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--bg:#143d2f;--fg:#ffffff">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jorge Guetchom, software engineering student in Ottawa</title>
   <meta name="description" content="Portfolio of Jorge Guetchom, a software engineering student at the University of Ottawa and developer at National Defence.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#143d2f">
   <meta property="og:title" content="Jorge Guetchom">
   <meta property="og:description" content="I build software that helps people make decisions.">
   <meta property="og:url" content="https://zorze23.github.io/ZorzePortfolio-Rebrand/">
   <meta property="og:image" content="https://zorze23.github.io/ZorzePortfolio-Rebrand/images/preview.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314171c' d='M0 0h32v32H0z'/%3E%3Cpath d='M5 21c5 0 6-3 10-5s7 1 12-7' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/SchibstedGrotesk.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -22,9 +22,9 @@
       <a class="name" href="#top">Jorge Guetchom</a>
       <button type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Main">
-        <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
+        <a href="#skillset">Skills</a>
         <a href="#contact">Contact</a>
         <a href="Jorge%20resume.pdf" target="_blank" rel="noopener" class="cv">Résumé</a>
       </nav>
@@ -32,28 +32,32 @@
   </header>
 
   <main id="top">
-    <section class="hero" data-bg="#ffffff" data-fg="#14171c">
+    <section class="hero" data-bg="#143d2f" data-fg="#ffffff">
       <div class="wrap">
-        <h1>Jorge Guetchom</h1>
-        <div class="intro">
-          <p>I build software that helps people make decisions. I’m a software engineering student at the University of Ottawa, currently a developer at National Defence.</p>
+        <div>
+          <h1>Hi, I’m Jorge.</h1>
+          <p class="lead">I build software that helps people make decisions. I’m a software engineering student at the University of Ottawa and a developer at National Defence.</p>
+          <p class="seek">I’m looking for an internship for summer 2027.</p>
           <div class="row"><a class="btn" href="#projects">See my projects</a> <a class="btn line" href="Jorge%20resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
         </div>
+        <img src="images/jorge.webp" width="1076" height="1076" alt="Jorge smiling, in a navy fleece" fetchpriority="high">
       </div>
     </section>
 
-    <section class="me" id="about" data-bg="#f1f3f6" data-fg="#14171c">
+    <section class="about" id="about" data-bg="#ffffff" data-fg="#14171c">
       <div class="wrap">
-        <img src="images/jorge.webp" width="428" height="520" alt="Portrait of Jorge, smiling, in a navy fleece">
-        <div>
-          <h2>About me</h2>
+        <dl>
+          <div><dt>Looking for</dt><dd>Internship, summer 2027</dd></div>
+          <div><dt>Working at</dt><dd>National Defence</dd></div>
+          <div><dt>Studying at</dt><dd>University of Ottawa</dd></div>
+          <div><dt>Languages</dt><dd>English and French</dd></div>
+        </dl>
+        <div class="bio">
           <p class="big">I like working with people to understand what they need, then building the simplest thing that does it well.</p>
-          <p>I’m most interested in full-stack development, machine learning and cybersecurity. I learn by trying things, and when a task keeps repeating, I look for a way to automate it.</p>
-          <dl>
-            <div><dt>Education</dt><dd>BASc in Software Engineering (Co‑op), University of Ottawa, 2023 to 2028. CGPA 3.7/4.0, admission scholarship, IB Diploma.</dd></div>
-            <div><dt>Languages</dt><dd>English and French</dd></div>
-            <div><dt>Clearance</dt><dd>Government of Canada Reliability</dd></div>
-          </dl>
+          <div>
+            <p>I’m most interested in full-stack development, machine learning and cybersecurity. I learn by trying things, and when a task keeps repeating, I look for a way to automate it.</p>
+            <p>I’m in the Software Engineering co‑op program from 2023 to 2028 with a 3.7/4.0 CGPA, and I hold a Government of Canada Reliability clearance.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -176,11 +180,11 @@
       </div>
     </section>
 
-    <section data-bg="#14213d" data-fg="#ffffff" id="contact" class="wrap sec">
+    <section data-bg="#143d2f" data-fg="#ffffff" id="contact" class="wrap sec">
       <h2>Contact</h2>
       <div class="talk">
         <div>
-          <p class="big">Hiring, or have a project in mind? I’d like to hear about it.</p>
+          <p class="big">Hiring for summer 2027? I’d like to hear from you.</p>
           <p class="links stack"><a href="mailto:jorge.guetchom@gmail.com">jorge.guetchom@gmail.com</a> <a href="https://www.linkedin.com/in/jorge-guetchom-164602298" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/Zorze23" target="_blank" rel="noopener">GitHub</a></p>
         </div>
         <form action="https://formsubmit.co/jorge.guetchom@gmail.com" method="POST">
@@ -201,6 +205,6 @@
   </main>
 
   <footer class="wrap"><span>© 2026 Jorge Guetchom</span><a href="#top">Back to top</a></footer>
-  <script src="site.js?v=7"></script>
+  <script src="site.js?v=8"></script>
 </body>
 </html>
