@@ -37,11 +37,14 @@ header a { color: var(--ink); text-decoration: none; }
 nav { display: flex; align-items: center; gap: 32px; }
 nav a { padding: 10px 0; color: var(--soft); }
 nav a:hover, nav a[aria-current] { color: var(--ink); }
-nav .cv, nav .cv:hover { color: var(--bg); background: var(--fg); padding: 9px 18px; border-radius: 4px; }
+nav .cv { color: var(--bg); background: var(--fg); padding: 9px 18px; border-radius: 4px; }
 .btn { display: inline-flex; align-items: center; min-height: 50px; padding: 10px 24px; border-radius: 4px; background: var(--fg); color: var(--bg); border: 1px solid var(--fg); font-weight: 500; text-decoration: none; }
 .hero .btn:not(.line), #contact form button { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.line { background: none; color: var(--fg); }
-.btn:hover, nav .cv:hover, form button:hover { opacity: .84; }
+.btn:hover, form button:hover { opacity: .84; }
+nav .cv, .btn.line { transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s, transform .18s; }
+nav .cv:hover, nav .cv:focus-visible, .btn.line:hover, .btn.line:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; opacity: 1; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 32%, transparent); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { nav .cv, .btn.line { transition: none; } nav .cv:hover, .btn.line:hover, nav .cv:focus-visible, .btn.line:focus-visible { transform: none; } }
 #menuBtn { display: none; font-weight: 500; min-height: 44px; }
 
 /* hero */
