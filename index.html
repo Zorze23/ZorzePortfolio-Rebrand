@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6f8;
+      color: #374151;
+      margin: 0;
+      padding-top: 0;
+    }
+
+    .header-banner {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .header-banner::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(37, 99, 235, 0.55);
+      z-index: 1;
+      border-radius: 0;
+    }
+
+    .header-banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      font-weight: 700;
+      font-size: 1.7rem;
+      line-height: 1.4;
+      font-style: italic;
+      letter-spacing: 1.1px;
+    }
+
+    .header-banner-content span.author {
+      display: block;
+      margin-top: 1rem;
+      font-size: 1rem;
+      font-weight: 400;
+      font-style: normal;
+      opacity: 0.85;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: none;
+    }
+
+    .section-title {
+      margin-top: 3rem;
+      margin-bottom: 1.5rem;
+      color: #2563EB;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .about-img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+      border-radius: 12px;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+    }
+
+    .project-img {
+      width: 100%;
+      aspect-ratio: 5 / 2;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    footer {
+      background-color: #2563EB;
+      color: white;
+      padding: 1rem 0;
+      margin-top: 3rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .bubble-section {
+      background-color: #e7ecf3;
+      padding: 3rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+    }
+
+    #message-sent:not(:target) {
+      display: none;
+    }
+
+    .bubble-section form {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .form-control {
+      border-radius: 8px;
+      box-shadow: none;
+    }
+
+    button {
+      background-color: #2563EB;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1.5rem;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #1e40af;
+    }
+
+    #how-i-work .qualities {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: nowrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    #how-i-work .quality {
+      flex: 1;
+      text-align: center;
+      min-width: 140px;
+    }
+
+    #how-i-work .quality img {
+      filter: brightness(0) invert(0.3);
+      transition: filter 0.3s ease;
+      margin-bottom: 0.6rem;
+      width: 48px;
+      height: 48px;
+    }
+
+    #how-i-work .quality img:hover {
+      filter: brightness(0) invert(1);
+      cursor: pointer;
+    }
+
+    #how-i-work .quality p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    #how-i-work .quality p strong {
+      color: #2563EB;
+    }
+
+    @media (max-width: 767px) {
+      #how-i-work .qualities {
+        flex-wrap: wrap;
+      }
+
+      #how-i-work .quality {
+        flex: 0 0 45%;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    #scroll-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background-color: rgba(37, 99, 235, 0.95);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1.2px;
+      font-size: 1.3rem;
+      z-index: 9999;
+      padding: 0 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    #scroll-banner.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #scroll-banner .container {
+      display: flex;
+      width: 100%;
+      max-width: 1100px;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    #scroll-banner .title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.8rem;
+      font-weight: 900;
+      white-space: nowrap;
+      pointer-events: none; 
+    }
+
+    #scroll-banner nav {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-left: auto;
+      z-index: 10;
+      position: relative;
+      align-items: center; 
+    }
+
+    #scroll-banner nav a {
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+      line-height: 1.2;
+      display: flex;
+      align-items: center; 
+    }
+
+    #scroll-banner nav a:hover {
+      background-color: rgba(255 255 255 / 0.2);
+    }
+
+    #scroll-banner nav .dropdown {
+      position: relative;
+      display: flex;
+      align-items: center; 
+    }
+
+    #scroll-banner nav .dropdown > a::after {
+      content: none;
+    }
+
+    #scroll-banner nav .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background-color: #2563EB;
+      min-width: 180px;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      z-index: 20;
+      padding: 0.5rem 0;
+    }
+
+    #scroll-banner nav .dropdown-menu a {
+      display: block;
+      padding: 8px 16px;
+      color: white;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    #scroll-banner nav .dropdown-menu a:hover {
+      background-color: rgba(255 255 255 / 0.3);
+    }
+
+    #scroll-banner nav .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fullscreen Banner with Quote -->
+  <section class="header-banner" aria-label="Inspirational Quote Banner">
+    <div class="header-banner-content">
+      “The art challenges the technology and the technology inspires the art.”
+      <span class="author">— John Lasseter</span>
+    </div>
+  </section>
+
+  <div id="scroll-banner" aria-label="Sticky Navigation Banner">
+    <div class="container">
+      <div class="title">My Portfolio</div>
+      <nav>
+        <a href="#about">About Me</a>
+        <div class="dropdown">
+          <a href="#projects" aria-haspopup="true" aria-expanded="false">My Projects</a>
+          <div class="dropdown-menu" aria-label="Project list">
+            <a href="MiniGame.html" target="_blank" rel="noopener noreferrer" tabindex="0">Mini Game</a>
+            <a href="https://nutrivue-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">NutriVue AI Calorie Calculator</a>
+            <a href="https://thriftgaming.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="0">E-commerce Site</a>
+            <a href="https://zorze23.github.io/voxel-engine/?v=3" target="_blank" rel="noopener noreferrer">Voxel Engine – Minecraft Style</a>
+            <a href="PowerBI_Dashboards.pdf" target="_blank" rel="noopener noreferrer">Power BI Dashboards</a>
+            <a href="https://cpidashboard.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="0">Data Visualization</a>
+            <a href="https://canadacourrier.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="0">Service Website</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container" style="margin-top: 2rem;">
+
+    <!-- About Me -->
+    <section id="about" class="mb-5 mt-4">
+      <h1 class="section-title">About Me</h1>
+      <div class="row align-items-center">
+        <div class="col-md-8 d-flex justify-content-center">
+          <div style="max-width: 500px;">
+            <p style="font-size: 20px;">
+              Hi, I’m Jorge Guetchom, a fourth-year Software Engineering student at the University of Ottawa. My experience spans web development and data analysis, from building websites for local schools to developing a budget forecasting model in Python.
+            </p>
+            <p style="font-size: 20px;">
+              I’m interested in full-stack development, machine learning, and cybersecurity. I enjoy working with people to understand what they need and building software they can use confidently.
+            </p>
+            <a target="_blank" rel="noopener noreferrer" href="Jorge%20resume.pdf" class="btn btn-outline-primary mt-3">Grab My Resume</a>
+          </div>
+        </div>
+        <div class="col-md-4 text-center">
+          <img src="MeCropped.png" alt="My Photo" class="about-img" />
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="mb-5">
+        <h2 class="section-title">My Projects</h2>
+        <div class="row row-cols-2 g-4">
+          <div class="col">
+            <div class="card">
+              <a href="https://flipnmatch.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Go to Data Visualization project">
+                <img src="MiniGame.jpg" class="card-img-top project-img" alt="Mini Game" />
+                <div class="card-body">
+                  <h5 class="card-title">Mini Game</h5>
+                  <p class="card-text">Click, I'm fun!</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <a href="https://zorze23.github.io/voxel-engine/?v=3" target="_blank" rel="noopener noreferrer">
+                <svg class="card-img-top project-img" viewBox="0 0 500 200" aria-hidden="true" style="display:block;overflow:hidden">
+                  <defs>
+                    <linearGradient id="voxel-sky" x2="0" y2="1">
+                      <stop stop-color="#57adf5"/><stop offset="1" stop-color="#fff6d4"/>
+                    </linearGradient>
+                    <g id="voxel-pine">
+                      <path fill="#694331" d="M-5 0v-38H5V0z"/>
+                      <path fill="#125749" d="M-25-20v-12h8v-10h-4v-10h9v-12h6v-12H6v12h6v12h9v10h-4v10h8v12z"/>
+                      <path fill="#289563" d="M-25-20v-12h8v-10h-4v-10h9v-12h6v-12H6v12H0v12h6v10H0v10h8v12z"/>
+                    </g>
+                  </defs>
+                  <path fill="url(#voxel-sky)" d="M0 0h500v200H0z"/>
+                  <path fill="#fff8cd" d="M335 28h34v34h-34z"/>
+                  <path fill="white" opacity=".85" d="M28 45h28V33h44v8h34v10H28zM210 26h22V16h32v8h18v8h-72zM396 56h34V44h40v10h30v9H396z"/>
+                  <path fill="#759ab6" d="M0 122V92h70V74h37v15h24V72h21V55h22V39h26v16h20v17h17v16h18v16h22V91h17V76h21V63h20v17h17v14h27V82h54v16h67v40H0z"/>
+                  <path fill="#ecf9ff" d="M131 84V72h21V55h22V39h26v16h20v17h17v11h-29V70h-24v10h-20v-9h-12v13zM294 88V76h21V63h20v17h17v10h-23V80h-15v8z"/>
+                  <path fill="#39877b" d="M0 95h105v12h42v-9h39v14h35v10h68v-12h35v-10h34V89h70v13h72v40H0z"/>
+                  <path fill="#379eda" d="M0 126h500v74H0z"/>
+                  <path stroke="#87e0f4" stroke-width="4" d="M180 132h56m39 6h32m-71 11h32m-98 11h47m39 15h42m-94 12h38"/>
+                  <path fill="#744634" d="M0 108h105v16h52v16h40v18h-47v20h-34v22H0zM500 110H390v18h-55v25h-32v21h54v26h143z"/>
+                  <path fill="#6cb542" d="M0 106h105v16h52v16h40v9h-53v-12H80v-12H0zM500 108H390v18h-55v12h79v-14h86z"/>
+                  <use href="#voxel-pine" transform="translate(108 124) scale(.65)"/>
+                  <use href="#voxel-pine" transform="translate(60 109) scale(1.1)"/>
+                  <use href="#voxel-pine" transform="translate(407 112) scale(.8)"/>
+                  <use href="#voxel-pine" transform="translate(451 112) scale(1.3)"/>
+                  <path fill="#a16b43" d="M0 145h73v16h44v19h43v20H0zM500 150H381v21h-55v16h-45v13h219z"/>
+                  <path fill="#92d64e" d="M0 143h73v16h44v19h43v10h-58v-15H55v-16H0zM500 148H381v21h-55v16h-45v11h60v-15h55v-17h104z"/>
+                  <path fill="#794c37" d="M12 170h16v12H12zM60 183h13v10H60zM421 179h17v12h-17zM469 166h13v11h-13z"/>
+                </svg>
+                <div class="card-body">
+                  <h5 class="card-title">Voxel Engine – Minecraft Style</h5>
+                  <p class="card-text">Explore a 3D world and build one block at a time!</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <a href="https://thriftgaming.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Go to Data Visualization project">
+                <img src="boxes.jpg" class="card-img-top project-img" alt="E-Commerce Website" />
+                <div class="card-body">
+                  <h5 class="card-title">E-commerce Site</h5>
+                  <p class="card-text">Visit ThriftGaming!</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <a href="https://nutrivue-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <img src="https://images.pexels.com/photos/693267/pexels-photo-693267.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960&amp;h=384&amp;fit=crop" class="card-img-top project-img" alt="A diner framing a brunch plate with a smartphone camera" />
+                <div class="card-body">
+                  <h5 class="card-title">NutriVue AI Calorie Calculator</h5>
+                  <p class="card-text">Snap a photo of your meal to estimate its calories!</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <a href="PowerBI_Dashboards.pdf" target="_blank" rel="noopener noreferrer">
+                <img src="https://images.pexels.com/photos/3931391/pexels-photo-3931391.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=960" class="card-img-top project-img" style="object-position: center 35%;" alt="A man resting his chin on his hand as he thinks at his laptop" />
+                <div class="card-body">
+                  <h5 class="card-title">Power BI Dashboards</h5>
+                  <p class="card-text">Explore a collection of dashboards I built in Power BI!</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <a href="https://cpidashboard.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Go to Data Visualization project">
+                <img src="data.jpg" class="card-img-top project-img" alt="Data Visualization" />
+                <div class="card-body">
+                  <h5 class="card-title">Data Visualization</h5>
+                  <p class="card-text">Take a closer look at inflation!</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <a href="https://canadacourrier.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="0" aria-label="Go to Data Visualization project">
+                <img src="step3.png" class="card-img-top project-img" alt="Service Website" />
+                <div class="card-body">
+                  <h5 class="card-title">Service Website</h5>
+                  <p class="card-text">You can ship from home!</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <!-- How I Work -->
+    <section id="how-i-work" class="py-5 px-3 mb-5">
+        <h2 class="section-title">How I Work</h2>
+        <div class="qualities">
+          <div class="quality">
+            <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/book.svg" alt="" />
+            <p><strong>Quick Learner</strong> — I pick up new tools by experimenting, asking questions, and putting what I learn into practice.</p>
+          </div>
+          <div class="quality">
+            <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/person-check.svg" alt="" />
+            <p><strong>User-Centered</strong> — I start by understanding what people are trying to do, then design around what makes that task easier for them.</p>
+          </div>
+          <div class="quality">
+            <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/gear.svg" alt="" />
+            <p><strong>Automation-Minded</strong> — When I notice a task keeps repeating, I look for a way to automate it so people can spend their time on work that needs their judgment.</p>
+          </div>
+          <div class="quality">
+            <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/lightbulb.svg" alt="" />
+            <p><strong>Practical Problem Solver</strong> — I break problems into smaller pieces, test my assumptions, and choose the simplest solution that meets the need.</p>
+          </div>
+        </div>
+    </section>
+
+    <!-- Contact Me -->
+    <section id="contact" class="bubble-section">
+        <div class="container">
+          <h2 class="section-title">Contact Me</h2>
+          <p id="message-sent" class="alert alert-success" role="status">Thanks! Your message was sent.</p>
+          <form action="https://formsubmit.co/jorge.guetchom@gmail.com" method="POST">
+            <input type="hidden" name="_next" value="https://zorze23.github.io/ZorzePortfolio/#message-sent" />
+            <input type="hidden" name="_subject" value="New message from your portfolio" />
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control" id="name" name="name" autocomplete="name" required placeholder="Your name" />
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="email" name="email" autocomplete="email" required placeholder="name@example.com" />
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" id="message" name="message" required rows="4" placeholder="Your message..."></textarea>
+            </div>
+            <p class="form-text">FormSubmit forwards your name, email, and message to Jorge.</p>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      &copy; 2025 Jorge Guetchom. All rights reserved.
+    </footer>
+  
+    <script>
+      const scrollBanner = document.getElementById('scroll-banner');
+      const heroHeight = document.querySelector('.header-banner').offsetHeight;
+  
+      window.addEventListener('scroll', () => {
+        if(window.scrollY > heroHeight - 60){
+          scrollBanner.classList.add('visible');
+        } else {
+          scrollBanner.classList.remove('visible');
+        }
+      });
+    </script>
+  
+  </body>
+  </html>
