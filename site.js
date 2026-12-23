@@ -26,7 +26,7 @@
     'Python': [['dnd', 'the Monte Carlo contract forecast'], ['nutrivue', 'NutriVue’s backend']],
     'TypeScript': [['tsb', 'the Federal Pipeline Database site'], ['nutrivue', 'NutriVue']],
     'React': [['tsb', 'the Federal Pipeline Database site']],
-    'C++': [['engine', 'the voxel engine']],
+    'C++': [['engine', 'the Minecraft-style game engine']],
     'C#': [['tsb', 'the Federal Marine site']],
     'C': [['camera', 'the 360° camera mount']],
     'SQL': [['analyst', 'safety data analysis']],
@@ -35,10 +35,10 @@
     'Copilot Studio': [['dnd', 'two AI agents that draft Word documents']],
     'Gemini API': [['nutrivue', 'recognizing foods in meal photos']],
     'PostgreSQL': [['nutrivue', 'NutriVue’s database']],
-    'OpenGL': [['engine', 'the voxel engine’s graphics']],
+    'OpenGL': [['engine', 'the Minecraft-style game engine’s graphics']],
     'WebAssembly': [['engine', 'running the engine in a browser']],
     'REST APIs': [['tsb', 'the Federal Pipeline Database site']],
-    'Unit testing': [['engine', 'the voxel engine, on Linux and Windows']],
+    'Unit testing': [['engine', 'the Minecraft-style game engine, on Linux and Windows']],
     'SAS': [['analyst', 'safety data analysis']]
   };
   const ALSO = $('#skillOut').textContent;
