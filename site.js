@@ -41,7 +41,7 @@
     'C++': [['engine', 'the Minecraft-style game engine']],
     'C#': [['tsb', 'the Federal Marine site']],
     'C': [['camera', 'the 360° camera mount']],
-    'SQL': [['analyst', 'safety data analysis']],
+    'SQL': [['analyst', 'extracting and analyzing safety data']],
     'Power BI': [['dashboards', 'three safety dashboards'], ['tsb', 'four query apps']],
     'Power Apps': [['analyst', 'employee feedback forms']],
     'Copilot Studio': [['dnd', 'two AI agents that draft Word documents']],
@@ -51,7 +51,7 @@
     'WebAssembly': [['engine', 'running the engine in a browser']],
     'REST APIs': [['tsb', 'the Federal Pipeline Database site']],
     'Unit testing': [['engine', 'the Minecraft-style game engine, on Linux and Windows']],
-    'SAS': [['analyst', 'safety data analysis']]
+    'SAS': [['analyst', 'extracting and analyzing safety data']]
   };
   const ALSO = $('#skillOut').textContent;
   const out = $('#skillOut'), box = $('#skills');
