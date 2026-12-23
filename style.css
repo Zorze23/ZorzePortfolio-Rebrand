@@ -7,7 +7,7 @@
 
 body { --ink: var(--fg); --soft: color-mix(in srgb, var(--fg) 72%, var(--bg)); --line: color-mix(in srgb, var(--fg) 16%, var(--bg)); --field: color-mix(in srgb, var(--fg) 7%, var(--bg)); --blue: var(--fg); }
 * { box-sizing: border-box; margin: 0; }
-html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
 body { font: 400 1.0625rem/1.6 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
 [hidden] { display: none !important; }
 img { display: block; max-width: 100%; height: auto; }
@@ -148,7 +148,7 @@ footer { display: flex; justify-content: space-between; padding: 28px 0 40px; bo
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 40px); }
   header .wrap { min-height: 64px; flex-wrap: wrap; }
-  html { scroll-padding-top: 68px; }
+  html { scroll-padding-top: 64px; }
   #menuBtn { display: block; }
   nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 0 20px; font-size: 1.25rem; }
   nav.open { display: flex; }
