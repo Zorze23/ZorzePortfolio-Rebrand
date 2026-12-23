@@ -2,235 +2,244 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jorge Guetchom, software engineering student in Ottawa</title>
-  <meta name="description" content="Portfolio of Jorge Guetchom, a software engineering student at the University of Ottawa. Walk a voxel island where every landmark is something he has worked on.">
-  <meta name="theme-color" content="#a9d7ee">
+  <meta name="description" content="Portfolio of Jorge Guetchom, a software engineering student at the University of Ottawa: experience, projects, skills and contact.">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Jorge Guetchom builds software">
-  <meta property="og:description" content="A portfolio you can walk around. Every landmark on the island is a real job or project.">
+  <meta property="og:description" content="Experience, projects and skills of a software engineering student at the University of Ottawa.">
+  <meta property="og:url" content="https://zorze23.github.io/ZorzePortfolio-Rebrand/">
+  <meta property="og:image" content="https://zorze23.github.io/ZorzePortfolio-Rebrand/images/preview.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23c22f35' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M8 3h5v2H8zM10 5h3v5h-3zM3 8h3v3H3zM4 10h8v3H4z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-  <a class="skip" href="#dnd">Skip to experience</a>
-  <canvas id="world" aria-hidden="true"></canvas>
-  <div id="labels"></div>
+  <a class="skip" href="#experience">Skip to content</a>
 
-  <header class="bar">
-    <a class="chip name" href="#home">Jorge Guetchom</a>
-    <nav class="chip links" aria-label="Main">
-      <a href="#dnd">Experience</a>
-      <a href="#engine">Projects</a>
-      <a href="#campus">Skills</a>
-      <a href="#contact">Contact</a>
-      <a class="cta" href="Jorge%20resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    </nav>
-    <button class="chip menu-btn" type="button" id="menuBtn" aria-haspopup="dialog">Menu</button>
+  <header class="top">
+    <div class="wrap">
+      <a class="name" href="#home">Jorge Guetchom</a>
+      <button type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">Skills</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="Jorge%20resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="tour">
-    <section id="home" class="stop" data-name="Start">
-      <div class="panel">
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-text">
         <h1>Jorge Guetchom builds software.</h1>
         <p class="lead">I’m a fourth-year software engineering student at the University of Ottawa, currently developing apps and automation at National Defence.</p>
-        <p class="js-3d">This island is my portfolio. Every landmark is something I’ve worked on, so scroll to walk it with me, or take the controls yourself.</p>
         <div class="row">
-          <button type="button" class="btn js-explore">Explore it yourself</button>
+          <a class="btn" href="#projects">See my projects</a>
           <a class="btn quiet" href="Jorge%20resume.pdf" target="_blank" rel="noopener">Open my résumé</a>
         </div>
-        <p class="hint js-3d">Click any block to break it. It grows back.</p>
+        <p class="elsewhere"><a href="mailto:jorge.guetchom@gmail.com">Email</a> <a href="https://www.linkedin.com/in/jorge-guetchom-164602298" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/Zorze23" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+      <div class="hero-pic" role="img" aria-label="A small island made of blocks, with a block version of Jorge waving in front of a giant red sign that spells his name">
+        <canvas id="world" aria-hidden="true"></canvas>
+        <div id="bubble" aria-hidden="true"></div>
       </div>
     </section>
 
-    <section id="dnd" class="stop" data-name="National Defence">
-      <div class="panel">
-        <h2>Department of National Defence</h2>
-        <p class="meta">Application developer and automation specialist, co‑op and part‑time. May 2026 to present, Ottawa.</p>
-        <ul>
-          <li>Built two Copilot Studio AI agents that turn Records of Decision into Word documents, <strong>cutting drafting work by 60%</strong>.</li>
-          <li>Built a Python Monte Carlo simulation that forecasts a major contract’s spending to 2034 at 90% confidence.</li>
-          <li>Redesigned complex databases and built reporting dashboards for Navy fleet availability and finance tracking, plus a tool that draws org charts automatically.</li>
-          <li>Wrote software requirements and statements of work to support project approvals.</li>
-        </ul>
-        <p class="tags"><span>Python</span><span>Copilot Studio</span><span>Dashboards</span><span>Databases</span></p>
-      </div>
-    </section>
+    <section id="experience" class="band">
+      <div class="wrap">
+        <h2>Experience</h2>
 
-    <section id="tsb" class="stop" data-name="Transportation Safety Board">
-      <div class="panel">
-        <h2>Transportation Safety Board of Canada</h2>
-        <h3>Full stack web developer</h3>
-        <p class="meta">September to December 2025, Ottawa</p>
-        <ul>
-          <li>Rebuilt the Federal Pipeline Database website in React and TypeScript with REST API integrations, and updated the Federal Marine site (AngularJS, C#).</li>
-          <li>Built four Power BI query apps for Air, Marine, Rail and Pipeline from scratch, then ran acceptance testing and led user training.</li>
-        </ul>
-        <h3>Data analyst, two terms</h3>
-        <p class="meta">May to August 2024, January to April 2025</p>
-        <ul>
-          <li>Built three Power BI dashboards on the federal safety databases in a team of three, <strong>used by more than 120 staff</strong>.</li>
-          <li>Built Power Apps feedback forms that informed senior management decisions, and analyzed safety data with SQL, SAS and Excel.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="engine" class="stop" data-name="Voxel engine">
-      <div class="panel">
-        <h2>A 3D block-world engine, from scratch</h2>
-        <p>I wrote a Minecraft-style engine in C++17 and OpenGL, then compiled it to WebAssembly so you can play it in your browser at 60 FPS.</p>
-        <ul>
-          <li><strong>Cut rendered faces by 99%</strong> with hidden-face culling, and doubled meshing speed with a custom thread pool.</li>
-          <li>Terrain from Perlin noise, with ambient occlusion and chunk streaming.</li>
-          <li>Unit-tested with GoogleTest in CI on Linux and Windows.</li>
-        </ul>
-        <div class="row"><a class="btn" href="https://zorze23.github.io/voxel-engine/?v=3" target="_blank" rel="noopener">Play the engine</a></div>
-        <p class="tags"><span>C++17</span><span>OpenGL</span><span>WebAssembly</span><span>CMake</span><span>GoogleTest</span></p>
-      </div>
-    </section>
-
-    <section id="nutrivue" class="stop" data-name="NutriVue">
-      <div class="panel">
-        <h2>NutriVue, an AI nutrition tracker</h2>
-        <p>Take a photo of your meal and NutriVue tells you what’s in it. Gemini’s vision model identifies the foods and portions, then the app works out calories and macros from USDA data.</p>
-        <div class="row"><a class="btn" href="https://nutrivue-frontend.vercel.app/" target="_blank" rel="noopener">Try NutriVue</a></div>
-        <p class="hint">Hosted on a free server that naps. The first load can take a minute.</p>
-        <p class="tags"><span>TypeScript</span><span>Python</span><span>Starlette</span><span>PostgreSQL</span><span>Gemini API</span></p>
-      </div>
-    </section>
-
-    <section id="data" class="stop" data-name="Data dashboards">
-      <div class="panel">
-        <h2>Making data easy to read</h2>
-        <h3>Power BI dashboards</h3>
-        <p>Snapshots of the Air, Marine and Rail safety dashboards I helped build. The data is public and I have permission to share them.</p>
-        <div class="row"><a class="btn" href="PowerBI_Dashboards.pdf" target="_blank" rel="noopener">See the dashboards</a></div>
-        <h3>Canada’s inflation, category by category</h3>
-        <p>An interactive dashboard on Statistics Canada’s Consumer Price Index. Filter by year and by what you spend on: food, shelter, transportation and more.</p>
-        <div class="row"><a class="btn" href="https://cpidashboard.onrender.com/" target="_blank" rel="noopener">Open the CPI dashboard</a></div>
-        <p class="hint js-3d">Click the balloon for a demonstration of inflation.</p>
-      </div>
-    </section>
-
-    <section id="camera" class="stop" data-name="Accessible camera mount">
-      <div class="panel">
-        <h2>A 360° camera mount for wheelchair users</h2>
-        <p>In a team of five, I helped build a mount that pans and tilts a camera at the press of a button, so someone using a wheelchair can film in any direction by remote control.</p>
-        <p>A stepper motor handles the pan and a servo handles the tilt, programmed in C on an Arduino Uno over I²C.</p>
-        <div class="row"><a class="btn" href="Wheelchair_Camera_Photos.pdf" target="_blank" rel="noopener">See photos of the mount</a></div>
-        <p class="tags"><span>C</span><span>Arduino Uno</span><span>I²C</span></p>
-      </div>
-    </section>
-
-    <section id="events" class="stop" data-name="Event planning app">
-      <div class="panel">
-        <h2>An Android app for planning events</h2>
-        <p>Built in a team of four. Organizers create and edit events, attendees search and register, and everyone sees changes as they happen.</p>
-        <ul>
-          <li>Separate access for organizers and attendees, with input checked before it’s saved.</li>
-          <li>Accounts and live updates through Firebase Authentication and Realtime Database.</li>
-        </ul>
-        <p class="tags"><span>Java</span><span>Android Studio</span><span>Firebase</span><span>XML</span></p>
-      </div>
-    </section>
-
-    <section id="street" class="stop" data-name="Main street">
-      <div class="panel">
-        <h2>Three smaller builds on Main Street</h2>
-        <ul class="shops">
-          <li><h3>Flip N Match</h3><p>A memory card game with three difficulty levels.</p><a href="https://flipnmatch.onrender.com/" target="_blank" rel="noopener">Play Flip N Match</a></li>
-          <li><h3>ThriftGaming</h3><p>An online shop for refurbished consoles.</p><a href="https://thriftgaming.onrender.com/" target="_blank" rel="noopener">Visit ThriftGaming</a></li>
-          <li><h3>Canada Courrier</h3><p>A service site for buying and printing shipping labels at home.</p><a href="https://canadacourrier.onrender.com/" target="_blank" rel="noopener">Visit Canada Courrier</a></li>
-        </ul>
-        <p class="hint">These can take up to a minute to wake up on the first visit.</p>
-      </div>
-    </section>
-
-    <section id="campus" class="stop" data-name="Skills and education">
-      <div class="panel wide">
-        <div class="me">
-          <img src="images/jorge.webp" width="96" height="96" alt="Jorge smiling, in a navy fleece" loading="lazy">
+        <article class="job" id="dnd">
+          <img src="images/dnd.webp" width="1080" height="720" alt="A grey block-built patrol ship docked at the island" loading="lazy">
           <div>
-            <h2>University of Ottawa</h2>
-            <p class="meta">BASc in Software Engineering (Co-op), 2023 to 2028. CGPA 3.7/4.0, admission scholarship, IB Diploma.</p>
+            <h3>Department of National Defence</h3>
+            <p class="role">Application developer and automation specialist</p>
+            <p class="meta">Co‑op and part‑time, May 2026 to present</p>
+            <ul>
+              <li>Built two Copilot Studio AI agents that turn Records of Decision into Word documents, <strong>cutting drafting work by 60%</strong>.</li>
+              <li>Built a Python Monte Carlo simulation that forecasts a major contract’s spending to 2034 at 90% confidence.</li>
+              <li>Redesigned complex databases and built reporting dashboards for Navy fleet availability and finance tracking, plus a tool that draws org charts automatically.</li>
+              <li>Wrote software requirements and statements of work to support project approvals.</li>
+            </ul>
           </div>
-        </div>
-        <p>I’m bilingual in English and French, hold a Government of Canada Reliability clearance, and like full-stack development, machine learning and cybersecurity.</p>
-        <h3 id="skillsH">Pick a skill to see where I’ve used it</h3>
-        <div id="skills" role="group" aria-labelledby="skillsH"></div>
-        <p id="skillOut" class="skill-out" aria-live="polite"></p>
-        <details>
-          <summary>How I like to work</summary>
-          <ul>
-            <li><strong>I learn by trying.</strong> I pick up new tools by experimenting, asking questions and putting what I learn into practice.</li>
-            <li><strong>I start with people.</strong> I find out what they’re trying to do, then design around what makes that easier.</li>
-            <li><strong>I automate the repeats.</strong> When a task keeps coming back, I look for a way to free people up for work that needs their judgment.</li>
-            <li><strong>I keep it simple.</strong> I break problems down, test my assumptions and choose the simplest solution that works.</li>
-          </ul>
-        </details>
+        </article>
+
+        <article class="job" id="tsb">
+          <img src="images/tsb.webp" width="1080" height="720" alt="A block-built control tower with a small train circling it" loading="lazy">
+          <div>
+            <h3>Transportation Safety Board of Canada</h3>
+            <p class="role">Full stack web developer</p>
+            <p class="meta">September to December 2025</p>
+            <ul>
+              <li>Rebuilt the Federal Pipeline Database website in React and TypeScript with REST API integrations, and updated the Federal Marine site (AngularJS, C#).</li>
+              <li>Built four Power BI query apps for Air, Marine, Rail and Pipeline from scratch, then ran acceptance testing and led user training.</li>
+            </ul>
+            <p class="role">Data analyst, two terms</p>
+            <p class="meta">May to August 2024, January to April 2025</p>
+            <ul>
+              <li>Built three Power BI dashboards on the federal safety databases in a team of three, <strong>used by more than 120 staff</strong>.</li>
+              <li>Built Power Apps feedback forms that informed senior management decisions, and analyzed safety data with SQL, SAS and Excel.</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="contact" class="stop" data-name="Contact">
-      <div class="panel">
-        <h2>Send me a message</h2>
-        <p>Hiring, building something, or found a bug on the island? I’d like to hear about it.</p>
-        <p id="sent" class="sent" role="status" hidden>Your message was sent. Thank you!</p>
-        <form action="https://formsubmit.co/jorge.guetchom@gmail.com" method="POST">
-          <input type="hidden" name="_next" value="https://zorze23.github.io/ZorzePortfolio/">
-          <input type="hidden" name="_subject" value="New message from your portfolio">
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
-          <label for="email">Email address</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="3" required></textarea>
-          <button class="btn" type="submit">Send message</button>
-          <p class="hint">FormSubmit forwards your name, email and message to me.</p>
-        </form>
-        <p class="elsewhere"><a href="mailto:jorge.guetchom@gmail.com">jorge.guetchom@gmail.com</a> <a href="https://www.linkedin.com/in/jorge-guetchom-164602298" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/Zorze23" target="_blank" rel="noopener">GitHub</a></p>
+    <section id="projects" class="band sky">
+      <div class="wrap">
+        <h2>Projects</h2>
+
+        <div class="grid">
+          <article class="card big" id="engine">
+            <img src="images/engine.webp" width="1080" height="720" alt="A cube of block terrain floating inside a glowing outline" loading="lazy">
+            <div>
+              <h3>Minecraft-style 3D engine</h3>
+              <p>A block-world engine written from scratch in C++17 and OpenGL, then compiled to WebAssembly so you can play it in your browser at 60 FPS.</p>
+              <ul>
+                <li><strong>Cut rendered faces by 99%</strong> and doubled meshing speed with a custom thread pool.</li>
+                <li>Perlin-noise terrain, ambient occlusion and chunk streaming.</li>
+                <li>Unit-tested with GoogleTest in CI on Linux and Windows.</li>
+              </ul>
+              <p class="tags"><span>C++17</span><span>OpenGL</span><span>WebAssembly</span><span>CMake</span></p>
+              <a class="btn" href="https://zorze23.github.io/voxel-engine/?v=3" target="_blank" rel="noopener">Play the engine</a>
+            </div>
+          </article>
+
+          <article class="card big" id="nutrivue">
+            <img src="images/nutrivue.webp" width="1080" height="720" alt="A giant phone scanning a plate with a burger on a picnic cloth" loading="lazy">
+            <div>
+              <h3>NutriVue, an AI nutrition tracker</h3>
+              <p>Take a photo of your meal and NutriVue tells you what’s in it. Gemini’s vision model identifies the foods and portions, then the app works out calories and macros from USDA data.</p>
+              <p class="tags"><span>TypeScript</span><span>Python</span><span>Starlette</span><span>PostgreSQL</span><span>Gemini API</span></p>
+              <a class="btn" href="https://nutrivue-frontend.vercel.app/" target="_blank" rel="noopener">Try NutriVue</a>
+              <p class="note">The first load can take a minute while the server wakes up.</p>
+            </div>
+          </article>
+
+          <article class="card" id="dashboards">
+            <img src="images/bars.webp" width="1080" height="720" alt="Giant blue, red and orange bars standing on the grass like a chart" loading="lazy">
+            <div>
+              <h3>Power BI safety dashboards</h3>
+              <p>Snapshots of the Air, Marine and Rail dashboards from my work at the Transportation Safety Board. The data is public and I have permission to share them.</p>
+              <p class="tags"><span>Power BI</span></p>
+              <a class="btn" href="PowerBI_Dashboards.pdf" target="_blank" rel="noopener">See the dashboards</a>
+            </div>
+          </article>
+
+          <article class="card" id="cpi">
+            <img src="images/balloon.webp" width="1080" height="720" alt="A striped hot air balloon tethered beside the chart" loading="lazy">
+            <div>
+              <h3>Canadian inflation dashboard</h3>
+              <p>Explore Statistics Canada’s Consumer Price Index by year and by what you spend on: food, shelter, transportation and more.</p>
+              <p class="tags"><span>Data visualization</span></p>
+              <a class="btn" href="https://cpidashboard.onrender.com/" target="_blank" rel="noopener">Open the dashboard</a>
+            </div>
+          </article>
+
+          <article class="card" id="camera">
+            <img src="images/camera.webp" width="1080" height="720" alt="A camera on a tall mount, with a wheelchair beside it" loading="lazy">
+            <div>
+              <h3>360° camera mount for wheelchair users</h3>
+              <p>Built in a team of five. It pans with a stepper motor and tilts with a servo, all controlled by remote at the press of a button.</p>
+              <p class="tags"><span>C</span><span>Arduino Uno</span><span>I²C</span></p>
+              <a class="btn" href="Wheelchair_Camera_Photos.pdf" target="_blank" rel="noopener">See photos</a>
+            </div>
+          </article>
+
+          <article class="card" id="events">
+            <img src="images/events.webp" width="1080" height="720" alt="A crowd in front of a stage with a giant phone on it" loading="lazy">
+            <div>
+              <h3>Android event planning app</h3>
+              <p>Built in a team of four. Organizers create and edit events, attendees search and register, and changes show up live through Firebase.</p>
+              <p class="tags"><span>Java</span><span>Android Studio</span><span>Firebase</span></p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="more">Smaller builds</h3>
+        <div class="grid three">
+          <article class="card small">
+            <img src="images/arcade.webp" width="1080" height="720" alt="A purple arcade machine" loading="lazy">
+            <div><h4>Flip N Match</h4><p>A memory card game with three difficulty levels.</p><a href="https://flipnmatch.onrender.com/" target="_blank" rel="noopener">Play the game</a></div>
+          </article>
+          <article class="card small">
+            <img src="images/shop.webp" width="1080" height="720" alt="A little shop with a green striped awning and a game controller on the roof" loading="lazy">
+            <div><h4>ThriftGaming</h4><p>An online shop for refurbished consoles.</p><a href="https://thriftgaming.onrender.com/" target="_blank" rel="noopener">Visit the shop</a></div>
+          </article>
+          <article class="card small">
+            <img src="images/post.webp" width="1080" height="720" alt="A brick post office with parcels outside" loading="lazy">
+            <div><h4>Canada Courrier</h4><p>Buy and print shipping labels from home.</p><a href="https://canadacourrier.onrender.com/" target="_blank" rel="noopener">Visit the site</a></div>
+          </article>
+        </div>
+        <p class="note">These sites can also take up to a minute to wake up on the first visit.</p>
+      </div>
+    </section>
+
+    <section id="about" class="band navy">
+      <div class="wrap two">
+        <div>
+          <h2>Skills</h2>
+          <p id="skillsH">Pick a skill to see where I’ve used it.</p>
+          <div id="skills" role="group" aria-labelledby="skillsH"></div>
+          <p id="skillOut" class="skill-out" aria-live="polite"></p>
+        </div>
+        <div>
+          <h2>About me</h2>
+          <div class="me">
+            <img src="images/jorge.webp" width="96" height="96" alt="Jorge smiling, in a navy fleece" loading="lazy">
+            <p>I’m bilingual in English and French, hold a Government of Canada Reliability clearance, and like full-stack development, machine learning and cybersecurity.</p>
+          </div>
+          <h3>University of Ottawa</h3>
+          <p>BASc in Software Engineering (Co‑op), 2023 to 2028. CGPA 3.7/4.0, admission scholarship, IB Diploma.</p>
+          <h3>How I work</h3>
+          <ul>
+            <li><strong>I learn by trying.</strong> I experiment, ask questions and put what I learn into practice.</li>
+            <li><strong>I start with people.</strong> I find out what they’re trying to do, then design around it.</li>
+            <li><strong>I automate the repeats,</strong> so people can spend time on work that needs their judgment.</li>
+            <li><strong>I keep it simple.</strong> I test my assumptions and choose the simplest solution that works.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="band">
+      <div class="wrap two">
+        <div>
+          <h2>Contact</h2>
+          <p>Hiring, or building something? I’d like to hear about it.</p>
+          <p id="sent" class="sent" role="status" hidden>Your message was sent. Thank you!</p>
+          <form action="https://formsubmit.co/jorge.guetchom@gmail.com" method="POST">
+            <input type="hidden" name="_next" value="https://zorze23.github.io/ZorzePortfolio-Rebrand/">
+            <input type="hidden" name="_subject" value="New message from your portfolio">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <button class="btn" type="submit">Send message</button>
+            <p class="note">FormSubmit forwards your name, email and message to me.</p>
+          </form>
+        </div>
+        <div class="reach">
+          <img src="images/contact.webp" width="1080" height="720" alt="A red and white lighthouse with a mailbox beside it" loading="lazy">
+          <p><a href="mailto:jorge.guetchom@gmail.com">jorge.guetchom@gmail.com</a></p>
+          <p><a href="https://www.linkedin.com/in/jorge-guetchom-164602298" target="_blank" rel="noopener">LinkedIn</a></p>
+          <p><a href="https://github.com/Zorze23" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
       </div>
     </section>
   </main>
 
-  <aside class="dock js-3d" aria-label="Island controls">
-    <div class="map" id="map"><canvas width="160" height="160" aria-hidden="true"></canvas><i id="youAreHere"></i><span id="mapTip" aria-hidden="true"></span></div>
-    <div class="toggles">
-      <button type="button" class="js-night" aria-pressed="false">Night</button>
-      <button type="button" class="js-snow" aria-pressed="false">Snow</button>
-    </div>
-    <button type="button" class="btn js-explore">Explore</button>
-  </aside>
+  <footer>
+    <div class="wrap"><p>© 2026 Jorge Guetchom</p><a href="#home">Back to top</a></div>
+  </footer>
 
-  <div class="hud" id="hud" hidden>
-    <div class="tools" role="group" aria-label="Tools">
-      <button type="button" data-tool="walk" aria-pressed="true">Walk</button>
-      <button type="button" data-tool="break" aria-pressed="false">Break</button>
-      <button type="button" data-tool="build" aria-pressed="false">Build</button>
-      <span class="swatches" id="swatches" role="group" aria-label="Block colour" hidden></span>
-    </div>
-    <p id="hudText" aria-live="polite"></p>
-    <button type="button" class="btn quiet" id="leave">Back to the tour</button>
-  </div>
-  <button type="button" class="btn" id="prompt" hidden></button>
-  <button type="button" class="chip" id="closePanel" hidden>Close</button>
-
-  <dialog id="menu" aria-label="Menu">
-    <button type="button" class="chip" id="menuClose">Close</button>
-    <ol id="menuList"></ol>
-    <div class="row">
-      <a class="btn" href="Jorge%20resume.pdf" target="_blank" rel="noopener">Open my résumé</a>
-      <button type="button" class="btn quiet js-explore js-3d">Explore</button>
-    </div>
-    <div class="toggles js-3d">
-      <button type="button" class="js-night" aria-pressed="false">Night</button>
-      <button type="button" class="js-snow" aria-pressed="false">Snow</button>
-    </div>
-  </dialog>
-
-  <div id="bubble" aria-hidden="true"></div>
-
+  <script src="js/site.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/world.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/hero.js"></script>
 </body>
 </html>
