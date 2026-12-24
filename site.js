@@ -37,6 +37,8 @@
   const USED = {
     'Python': [['dnd', 'the Monte Carlo contract forecast'], ['nutrivue', 'NutriVue’s backend']],
     'TypeScript': [['tsb', 'the Federal Pipeline Database site'], ['nutrivue', 'NutriVue']],
+    'JavaScript': [['seatview', 'Seatview']],
+    'Three.js': [['seatview', 'Seatview’s 3D venues']],
     'React': [['tsb', 'the Federal Pipeline Database site']],
     'C++': [['engine', 'the Minecraft-style game engine']],
     'C#': [['tsb', 'the Federal Marine site']],
@@ -66,6 +68,12 @@
       out.append('.');
     };
   }
+
+  /* ---------- Seatview: look from another seat ---------- */
+  for (const b of $$('#seats button')) b.onclick = () => {
+    $$('#seats button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const img = $('#seatImg'); img.src = 'images/seatview-' + b.dataset.v + '.webp'; img.alt = '3D view of a soccer match ' + b.dataset.alt;
+  };
 
   /* ---------- Flip N Match: a three-pair memory round ---------- */
   const ART = { cat: 'card-1', dog: 'card-2', flower: 'card-3' };
