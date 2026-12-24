@@ -37,8 +37,8 @@
   const USED = {
     'Python': [['dnd', 'the Monte Carlo contract forecast'], ['nutrivue', 'NutriVue’s backend']],
     'TypeScript': [['tsb', 'the Federal Pipeline Database site'], ['nutrivue', 'NutriVue']],
-    'JavaScript': [['seatview', 'Seatview']],
-    'Three.js': [['seatview', 'Seatview’s 3D venues']],
+    'JavaScript': [['seatview', 'SeatView']],
+    'Three.js': [['seatview', 'SeatView’s 3D venues']],
     'React': [['tsb', 'the Federal Pipeline Database site']],
     'C++': [['engine', 'the Minecraft-style game engine']],
     'C#': [['tsb', 'the Federal Marine site']],
@@ -69,7 +69,7 @@
     };
   }
 
-  /* ---------- Seatview: switch between a match, a game and a concert ---------- */
+  /* ---------- SeatView: switch between a match, a game and a concert ---------- */
   for (const b of $$('#seats button')) b.onclick = () => {
     $$('#seats button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     const img = $('#seatImg'); img.src = 'images/seatview-' + b.dataset.v + '.webp'; img.alt = '3D view of ' + b.dataset.alt; $('#seatAt').textContent = b.dataset.seat;
