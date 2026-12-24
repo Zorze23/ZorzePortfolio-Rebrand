@@ -18,5 +18,6 @@ Open `index.html` in a browser. There's nothing to install or build.
 | `style.css` | The page design |
 | `site.js` | Menu, skills, memory game and the background colours |
 | `images/` | Project screenshots and photos |
+| `video/` | Recordings of SeatView |
 
 The Schibsted Grotesk font is used under the SIL Open Font License (`fonts/OFL.txt`).

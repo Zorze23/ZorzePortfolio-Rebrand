@@ -105,6 +105,10 @@ section[id].about { padding-top: 0; }
 /* SeatView: switch between three events */
 @media (min-width: 761px) { .view { width: 100%; max-width: max(420px, calc((100vh - 290px)*1.405)); margin-left: auto; } }
 .seats { display: flex; flex-wrap: wrap; gap: 4px clamp(14px, 2vw, 28px); margin-top: 18px; }
+.film { position: relative; overflow: hidden; background: #14171c; }
+.film video { display: block; width: 100%; height: auto; }
+#seatPlay { position: absolute; right: 14px; bottom: 14px; min-height: 40px; padding: 6px 16px; border-radius: 4px; background: rgb(0 0 0 / .62); color: #fff; font-weight: 500; font-size: 1rem; }
+#seatPlay:hover { background: rgb(0 0 0 / .85); }
 #seatAt { margin-top: 10px; }
 .seats button { min-height: 44px; border-bottom: 2px solid transparent; font-weight: 500; color: var(--soft); }
 .seats button:hover { color: var(--ink); }

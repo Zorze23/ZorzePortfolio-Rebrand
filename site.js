@@ -69,10 +69,18 @@
     };
   }
 
-  /* ---------- SeatView: switch between a match, a game and a concert ---------- */
+  /* ---------- SeatView: recordings that play only while they are on screen ---------- */
+  const film = $('#seatVid'), hold = $('#seatPlay'); let paused = matchMedia('(prefers-reduced-motion: reduce)').matches, inView = false;
+  const roll = () => {
+    if (inView && !paused) film.play().catch(() => {}); else film.pause();
+    hold.textContent = paused ? 'Play' : 'Pause'; hold.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' video');
+  };
+  const load = v => { film.poster = 'video/seatview-' + v + '.jpg'; film.src = 'video/seatview-' + v + '.mp4'; };
+  hold.onclick = () => { paused = !paused; if (!film.src) load('soccer'); roll(); };
+  new IntersectionObserver(es => { inView = es[es.length-1].isIntersecting; if (inView && !paused && !film.src) load('soccer'); roll(); }, { threshold: .25 }).observe(film);
   for (const b of $$('#seats button')) b.onclick = () => {
     $$('#seats button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const img = $('#seatImg'); img.src = 'images/seatview-' + b.dataset.v + '.webp'; img.alt = '3D view of ' + b.dataset.alt; $('#seatAt').textContent = b.dataset.seat;
+    load(b.dataset.v); film.setAttribute('aria-label', 'Recording of SeatView: ' + b.dataset.alt); $('#seatAt').textContent = b.dataset.seat; roll();
   };
 
   /* ---------- Flip N Match: a three-pair memory round ---------- */
