@@ -102,8 +102,10 @@ section[id].about { padding-top: 0; }
 .about .facts dd { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
 .about .facts dt { line-height: 1.5; }
 
-/* Seatview: switch between three seats */
+/* Seatview: switch between three events */
+@media (min-width: 761px) { .view { width: 100%; max-width: max(420px, calc((100vh - 290px)*1.405)); margin-left: auto; } }
 .seats { display: flex; flex-wrap: wrap; gap: 4px clamp(14px, 2vw, 28px); margin-top: 18px; }
+#seatAt { margin-top: 10px; }
 .seats button { min-height: 44px; border-bottom: 2px solid transparent; font-weight: 500; color: var(--soft); }
 .seats button:hover { color: var(--ink); }
 .seats button[aria-pressed=true] { color: var(--ink); border-color: var(--ink); }

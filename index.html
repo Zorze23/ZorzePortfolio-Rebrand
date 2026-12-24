@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://zorze23.github.io/ZorzePortfolio-Rebrand/images/preview.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314171c' d='M0 0h32v32H0z'/%3E%3Cpath d='M5 21c5 0 6-3 10-5s7 1 12-7' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/SchibstedGrotesk.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jorge Guetchom Talom", "alternateName": "Jorge Guetchom", "url": "https://zorze23.github.io/ZorzePortfolio-Rebrand/", "email": "mailto:jorge.guetchom@gmail.com", "jobTitle": "Application developer and automation specialist", "worksFor": {"@type": "Organization", "name": "Department of National Defence"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Ottawa"}, "knowsLanguage": ["en", "fr"], "knowsAbout": ["Python", "TypeScript", "JavaScript", "React", "Three.js", "C++", "C#", "C", "SQL", "Power BI", "Power Apps", "Copilot Studio", "Gemini API", "PostgreSQL", "OpenGL", "WebAssembly", "REST APIs", "Unit testing", "SAS"], "sameAs": ["https://www.linkedin.com/in/jorge-guetchom-164602298", "https://github.com/Zorze23"]}</script>
 </head>
 <body>
@@ -97,21 +97,23 @@
       </div>
     </section>
 
-    <section class="proj" id="seatview" data-bg="#f1dfd8" data-fg="#14253a">
+    <section class="proj" id="seatview" data-bg="#d8e4f0" data-fg="#14253a">
       <div class="wrap">
         <div class="say">
           <h2>Seatview</h2>
-          <p class="fact">See the view before you buy the seat.</p>
-          <p>Pick a seat at a big Toronto, Ottawa or Montreal venue and see the game or concert from it in 3D. Made with JavaScript and Three.js, using AI-assisted development. GitHub Actions updates the NHL schedule every day.</p>
+          <p class="fact">Pick your seat and see the view from it.</p>
+          <p>Choose a venue in Toronto, Ottawa or Montreal, select a section, row and seat, then look around in 3D before you buy a ticket. It’s especially useful for concerts, where the view of the stage changes a lot from one section to the next.</p>
+          <p>Made with JavaScript and Three.js, using AI-assisted development. GitHub Actions updates the NHL schedule every day.</p>
           <a class="btn" href="https://zorze23.github.io/seatview/" target="_blank" rel="noopener">Find your seat</a>
         </div>
-        <div>
-          <img class="shot" id="seatImg" src="images/seatview-goal.webp" width="1040" height="740" alt="3D view of a soccer match from behind the goal" loading="lazy">
-          <div class="seats" id="seats" role="group" aria-label="Change seat">
-            <button type="button" aria-pressed="true" data-v="goal" data-alt="from behind the goal">Behind the goal</button>
-            <button type="button" aria-pressed="false" data-v="sideline" data-alt="from the sideline stands">Sideline</button>
-            <button type="button" aria-pressed="false" data-v="upper" data-alt="from the upper deck">Upper deck</button>
+        <div class="view">
+          <img class="shot" id="seatImg" src="images/seatview-soccer.webp" width="1040" height="740" alt="3D view of a soccer match from behind the goal" loading="lazy">
+          <div class="seats" id="seats" role="group" aria-label="Change event">
+            <button type="button" aria-pressed="true" data-v="soccer" data-alt="a soccer match from behind the goal" data-seat="Stade Saputo, Montreal. Section 131, row P, seat 20.">Soccer</button>
+            <button type="button" aria-pressed="false" data-v="hockey" data-alt="a hockey game from behind the net" data-seat="Canadian Tire Centre, Ottawa. Section 101, row L, seat 17.">Hockey</button>
+            <button type="button" aria-pressed="false" data-v="concert" data-alt="a concert stage from the floor seats" data-seat="Rogers Centre, Toronto. Floor section B5, row 8, seat 3.">Concert</button>
           </div>
+          <p class="note" id="seatAt" aria-live="polite">Stade Saputo, Montreal. Section 131, row P, seat 20.</p>
         </div>
       </div>
     </section>
@@ -250,6 +252,6 @@
   </main>
 
   <footer class="wrap"><span>© 2026 Jorge Guetchom</span><a href="#top">Back to top</a></footer>
-  <script src="site.js?v=16"></script>
+  <script src="site.js?v=17"></script>
 </body>
 </html>

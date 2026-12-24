@@ -69,10 +69,10 @@
     };
   }
 
-  /* ---------- Seatview: look from another seat ---------- */
+  /* ---------- Seatview: switch between a match, a game and a concert ---------- */
   for (const b of $$('#seats button')) b.onclick = () => {
     $$('#seats button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const img = $('#seatImg'); img.src = 'images/seatview-' + b.dataset.v + '.webp'; img.alt = '3D view of a soccer match ' + b.dataset.alt;
+    const img = $('#seatImg'); img.src = 'images/seatview-' + b.dataset.v + '.webp'; img.alt = '3D view of ' + b.dataset.alt; $('#seatAt').textContent = b.dataset.seat;
   };
 
   /* ---------- Flip N Match: a three-pair memory round ---------- */
